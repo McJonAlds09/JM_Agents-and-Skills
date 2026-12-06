@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "jm-tools": {
+      "source": { "source": "github", "repo": "McJonAlds09/test_JM_RP" }
+    }
+  },
+  "enabledPlugins": {
+    "ux-first-planning@jm-tools": true
+  }
+}
