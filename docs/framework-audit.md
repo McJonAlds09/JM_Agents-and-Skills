@@ -66,3 +66,29 @@ None of the spec-driven development repos (spec-kit, OpenSpec, GSD) do the follo
 3. M1 + M2 + M3: unhappy paths, task budgets and microcopy, which make the UX deep dive stronger.
 4. H3 + M4 + M9: change proposals, principles file and status file.
 5. A dry run on a real idea (L4), then adjust.
+
+## Fix status (applied 2026-12-06)
+
+| Gap | Status | Where |
+|-----|--------|-------|
+| H1 Cross-document check | Done | `plan-reviewer` agent, `00-traceability.md`, `/plan-review` |
+| H2 Review rubric before gates | Done | `checklists.md`, run before every gate |
+| H3 Change process | Done | `CP-change-proposal.md`, `/plan-change` |
+| H4 Launch, training, adoption | Done | `12-launch-training-adoption.md`, stage F, gate G6 |
+| H5 Discovery research | Done | Research plan and interview guide in 02, evidence column |
+| M1 Unhappy paths | Done | Failure-type checklist in 04 and the skill; dead ends block G2 |
+| M2 Task budgets | Done | Budget per journey in 04; flow-budget tests in 11 |
+| M3 Microcopy | Done | Microcopy and glossary in 06 |
+| M4 Principles | Done | `00-principles.md` |
+| M5 Options before decisions | Done | Options tables in 03 and 09; options column in the decision log |
+| M6 Motivations and fears | Done | "What drives each user" in 02 |
+| M7 Task slicing | Done | Slicing rules and task table in 10 |
+| M8 Code review | Done | Required step in `/plan-build` and the developer agent |
+| M9 Resumable status | Done | `00-status-and-decisions.md` |
+| L1 Retrospective | Done | Section in 12 |
+| L2 Production readiness | Done | Checklist in 11 |
+| L3 Locked / discretion / deferred decisions | Done | Decision log in 00-status |
+| L4 Dry run | **Open** | Run `/plan` on a real idea and adjust |
+
+Design change: the orchestrator is now the `/plan` command instead of a subagent,
+because Claude Code subagents can't start other subagents or pause for approval.

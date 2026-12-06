@@ -15,9 +15,14 @@
 | M2 | Failure paths for J1 | | |
 | M3 | Next journey | | |
 
+## Slicing rules
+- Each milestone is a slice of a user journey that can be **tested and demonstrated on its own**.
+- Each task is small (one sitting), names the files it touches and the test that proves it.
+- Mark tasks that can run in parallel with [P].
+
 ## Task breakdown
-| Task | Milestone | Implements (S / AC / FR) | Depends on | Size (S/M/L) |
-|------|-----------|--------------------------|------------|--------------|
+| Task | Milestone | Implements (S / AC / FR) | Files | Test that proves it | Depends on | [P] |
+|------|-----------|--------------------------|-------|---------------------|------------|-----|
 
 ## Phases skipped and why
 - <...>
@@ -29,7 +34,7 @@
 - <e.g. internal code structure, libraries within 09>
 
 ## Definition of done (per task)
-- Linked AC pass, all screen states in 06 built, tests in 11 written.
+- Tests written first and passing for linked AC; all screen states in 06 built; microcopy matches 06; code review passed; task budget from 04 not exceeded.
 
 ## Unresolved questions
 - <none — or list with owner>

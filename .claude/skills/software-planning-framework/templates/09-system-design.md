@@ -10,6 +10,12 @@ it does not change them. Any change to an approved journey goes back to the user
 - Platform choice and why: <web app / PWA / mobile / desktop>
 - Hosting: <...>
 
+## Options considered
+| Decision | Options | Trade-offs | Choice & why |
+|----------|---------|------------|--------------|
+| Platform | <PWA / native / desktop> | | |
+| Backend & database | | | |
+
 ## Data model
 | Entity | Fields (type) | Relations | Notes |
 |--------|---------------|-----------|-------|

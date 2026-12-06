@@ -36,6 +36,10 @@
 | System | Direction (in/out) | Data | How (API, file, manual) |
 |--------|--------------------|------|-------------------------|
 
+## Options considered (for each major product decision)
+| Decision | Option A | Option B | Option C | Recommendation & why |
+|----------|----------|----------|----------|----------------------|
+
 ## Assumptions
 - [ASSUMED] <...>
 

@@ -42,6 +42,20 @@ fidelity only after the usability test (07) on wireframes passes.
 - Tool / link: <Figma prototype, HTML mock>
 - Journeys covered: <J1, J2>
 
+## Microcopy
+| Rule | Standard |
+|------|----------|
+| Tone | <e.g. plain, polite, direct> |
+| Languages | <English / Filipino / both; who checks translations> |
+| Button labels | Verb + object ("Save PM", not "OK") |
+| Error messages | What happened + what to do next, no codes ("No signal. Your PM is saved and will send when you're back online.") |
+| Confirmations | Say what was done ("PM for Analyzer 2 submitted") |
+| Empty states | Why it's empty + the next action |
+
+**Glossary** (one word per concept, same as 05 labels):
+| Term | Meaning | Don't use |
+|------|---------|-----------|
+
 ## Design system (approved before build)
 | Token / component | Value / rule |
 |-------------------|--------------|
