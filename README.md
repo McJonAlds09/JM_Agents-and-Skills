@@ -14,18 +14,18 @@ This repo is a Claude Code **plugin marketplace**. Install the plugin once, and
 In Claude Code (terminal, desktop app or VS Code), type:
 
 ```
-/plugin marketplace add McJonAlds09/test_JM_RP
+/plugin marketplace add McJonAlds09/JM_Agents-and-Skills
 /plugin install ux-first-planning@jm-tools
 ```
 
 Or in a terminal:
 
 ```bash
-claude plugin marketplace add McJonAlds09/test_JM_RP
+claude plugin marketplace add McJonAlds09/JM_Agents-and-Skills
 claude plugin install ux-first-planning@jm-tools
 ```
 
-- **Check it loaded:** type `/` and look for `/plan` (it may also appear as `/ux-first-planning:plan`); run `/agents` to see the 8 agents.
+- **Check it loaded:** type `/` and look for `/plan` (it may also appear as `/ux-first-planning:plan`); run `/agents` to see the 11 agents.
 - **Update after changes are pushed:** `/plugin marketplace update jm-tools`
 - **Private repo:** this works as long as your computer's git can clone the repo (signed in with GitHub CLI `gh auth login`, or an SSH key).
 - **Anyone who opens this repo** in Claude Code is offered the plugin automatically (`.claude/settings.json`).
