@@ -52,6 +52,14 @@ fidelity only after the usability test (07) on wireframes passes.
 | Confirmations | Say what was done ("PM for Analyzer 2 submitted") |
 | Empty states | Why it's empty + the next action |
 
+**Error message catalogue** (see library pattern errors-and-validation):
+| Field | Rule broken | Message (what went wrong + how to fix, using the label's words) |
+|-------|-------------|------------------------------------------------------------------|
+
+Validate on submit; keep what the user entered; error summary at the top with focus; "Error: " in the page title; no codes, "please" or "sorry".
+
+**Check answers & confirmation** (pattern check-answers-and-confirmation): before submit, a check page with a "Change" link per answer. The confirmation shows the reference number, what happens next, contact details, next links, and a way to save a record.
+
 **Glossary** (one word per concept, same as 05 labels):
 | Term | Meaning | Don't use |
 |------|---------|-----------|

@@ -43,6 +43,8 @@ Materials checklist:
 **Kill or rework if:** <primary metric> < <threshold> by <date>.
 
 ## Post-launch review (fill on review date)
+Order: **1. Can the data be trusted?** (tracking working, no gaps) → 2. Primary metric vs target → 3. Funnel: find the first broken step → 4. Decision.
+
 | Metric | Target | Actual | Verdict |
 |--------|--------|--------|---------|
 - First broken step in the funnel: <...>

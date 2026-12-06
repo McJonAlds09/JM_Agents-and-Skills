@@ -28,8 +28,8 @@ claude plugin install ux-first-planning@jm-tools
 - **Private repo:** this works as long as your computer's git can clone the repo (signed in with GitHub CLI `gh auth login`, or an SSH key).
 - **Anyone who opens this repo** in Claude Code is offered the plugin automatically (`.claude/settings.json`).
 
-### claude.ai chat, desktop chat and Cowork (skill only)
-Upload `dist/software-planning-framework-skill.zip` in **claude.ai → Settings → Capabilities → Skills**.
+### claude.ai chat, desktop chat and Cowork (skills only)
+Upload the zips in `dist/` in **claude.ai → Settings → Capabilities → Skills**: `software-planning-framework`, `benchmark-library` and `framework-improvement`.
 There, agents and slash commands aren't available, so Claude plays each role itself, with the same stages and gates.
 
 ### Works with your other skills
@@ -60,11 +60,47 @@ resumes from `00-status-and-decisions.md`.
 | `/plan-status [slug]` | See the stage, gates, open questions and next step |
 | `/plan-review <slug> [04]` | Get an independent score of the plan or one deliverable |
 | `/plan-change <slug> <change>` | Change something already approved, or add a v2 feature |
+| `/plan-benchmark <slug> [04]` | Compare with best-in-class work (+ UX review for 04–07) |
+| `/library-add <screens\|url\|repo\|doc>` | Add great work to the benchmark library |
+| `/framework-eval` | Test the reviewers on plans with planted defects |
+| `/framework-improve` | Run the improvement cycle: signals → scorecard → proposals → tested release |
 | `/plan-build <slug> [M1]` | After G4: build a milestone → code + security review → QA |
 | `/plan-security [slug] [plan\|code\|all]` | Security & privacy audit: data, database, GitHub settings, API keys, public exposure |
 
 You can also talk to an agent directly, for example:
 *"Use the ux-researcher agent to draft journeys for docs/plan/pm-tracker."*
+
+## Benchmarking and continuous improvement (v1.1)
+
+**Benchmark against the best.** At gates G1–G3 the **benchmark-reviewer** compares
+your plan with a graded library of best-in-class work. At G2 the **ux-reviewer**
+adds an expert UX review (usability heuristics, WCAG 2.2 accessibility, proven
+patterns). Every finding names its source and its quality tier:
+- **A:** standards and research-backed guidance (GOV.UK, NHS, WCAG, OWASP);
+- **B:** top frameworks and design systems;
+- **C:** your paid courses and books, kept local;
+- **D:** screenshots.
+
+**Grow the library:**
+```
+/library-add ~/Downloads/screens/*.png        # screenshots of excellent apps or competitors
+/library-add https://example.com/great-form    # captured at desktop and mobile sizes, then distilled
+/library-add owner/repo                        # a high-quality repo
+/library-add "Notes from <course or book>"      # paid material stays in ~/.claude/benchmarks/
+```
+Each source is graded, licence-checked and turned into **checkable rules** (pattern
+and exemplar cards). Paid or private material never goes into the repo.
+
+**Keep improving:**
+
+| Step | What happens | Command |
+|------|--------------|---------|
+| Capture | Every gate logs a signal (send-backs, reviewer misses, friction, escaped defects) | automatic |
+| Measure | Reviewers are tested on plans with planted defects; recall and precision go to the scorecard | `/framework-eval` |
+| Benchmark | Gap maps show which best-in-class rules the templates still miss | `/plan-benchmark` |
+| Propose → Test → Release | Top problems become change proposals, evaluated before and after, versioned in CHANGELOG | `/framework-improve` |
+
+Suggested cadence: `/framework-improve` after every project; a monthly scan for new sources; a quarterly pruning of heavy sections.
 
 ## The stages
 
@@ -93,6 +129,9 @@ Smaller jobs run fewer stages. The "Scaling" table in the skill lists which.
 | security-privacy | 09a: data classification, Data Privacy Act, threat model, database / GitHub / API key / public-settings security, incident response |
 | qa-engineer | 11, including tests that fail if a task takes more taps or fields than its budget |
 | plan-reviewer | Scores every gate against `checklists.md` and finds gaps across documents |
+| ux-reviewer | Expert UX review at G2: heuristics, accessibility, pattern conformance |
+| benchmark-reviewer | Gap table and score against best-in-class work (G1–G3) |
+| library-curator | Turns screenshots, URLs, repos and documents into graded, checkable cards |
 
 ## Tips
 
@@ -116,5 +155,10 @@ plugins/ux-first-planning/
     ├── SKILL.md        the process
     ├── checklists.md   the review criteria per deliverable
     └── templates/      00–12, 09a security, CP change proposal
-dist/software-planning-framework-skill.zip   skill-only upload for claude.ai
+plugins/ux-first-planning/skills/benchmark-library/      sources, exemplar & pattern cards, capture script
+plugins/ux-first-planning/skills/framework-improvement/  the improvement loop
+plugins/ux-first-planning/evals/                         fixtures with planted defects
+plugins/ux-first-planning/CHANGELOG.md
+improvement/                                             scorecard and framework change proposals
+dist/*.zip                                               skill-only uploads for claude.ai
 ```

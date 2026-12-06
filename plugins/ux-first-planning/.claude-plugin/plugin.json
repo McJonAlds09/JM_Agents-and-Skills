@@ -1,6 +1,6 @@
 {
   "name": "ux-first-planning",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "UX-first software planning framework: discovery, deep UX (journeys, navigation, wireframes, usability tests), security & privacy, architecture, build, QA and launch, with review scores and human approval gates. Includes specialist agents and /plan commands.",
   "author": { "name": "JM" },
   "keywords": ["planning", "ux", "prd", "security", "privacy", "architecture", "agents"]

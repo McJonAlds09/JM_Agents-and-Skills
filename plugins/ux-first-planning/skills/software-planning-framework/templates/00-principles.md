@@ -29,3 +29,8 @@ Change it only with the user's approval; record the change in 00-status-and-deci
 ## Process rules
 - No stage starts before the previous gate is approved.
 - The coding agent makes no product or UX decisions.
+
+## Amendments
+| Version | Date | Change | Approved by |
+|---------|------|--------|-------------|
+| 1.0 | | Initial | |

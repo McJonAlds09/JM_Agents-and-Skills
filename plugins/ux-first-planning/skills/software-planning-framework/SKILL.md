@@ -57,6 +57,9 @@ each deliverable to a specialist subagent and stops at every gate.
 | `/plan-change <slug> <change>` | Create and process a change proposal |
 | `/plan-build <slug> [milestone]` | After G4: developer → code + security review → QA |
 | `/plan-security [slug] [plan\|code\|all]` | Security & privacy audit of the plan and/or the live repo and settings |
+| `/plan-benchmark <slug> [deliverable]` | Compare with best-in-class work; adds a UX review for 04–07 |
+| `/library-add <screenshots\|url\|repo\|doc>` | Turn great work into graded, checkable cards |
+| `/framework-eval` · `/framework-improve` | Measure the reviewers; run the improvement cycle |
 
 **No subagents or commands available** (for example in claude.ai chat or Cowork, where only this skill is installed)? Play each role yourself, in the same order and with the same gates. Use the agent descriptions in the plugin README's team table as your role briefs.
 
@@ -119,6 +122,12 @@ Security is planned like UX: written down early and checked at every gate, not b
 
 T1 projects complete only the checklists in 09a §5–8 and the release check in §9.
 Run `/plan-security` any time to audit the plan, the code and the live settings.
+
+## Benchmarking & Continuous Improvement
+
+- **Benchmark every major gate.** At G1–G3 the benchmark-reviewer compares the deliverables with best-in-class work in the `benchmark-library` skill: standards, government service manuals, top frameworks, your paid sources (kept locally) and screenshots. At G2 the ux-reviewer adds a heuristic, accessibility and pattern review. Every finding cites its source and tier.
+- **Feed the library.** Use `/library-add` with screenshots, URLs, repos, documents, courses or books. Each one becomes graded, checkable cards.
+- **Improve the framework with evidence.** Every gate logs a signal. `/framework-eval` measures whether the reviewers catch planted defects. `/framework-improve` turns signals into tested, versioned changes. See the `framework-improvement` skill.
 
 ## Changing an Approved Plan
 

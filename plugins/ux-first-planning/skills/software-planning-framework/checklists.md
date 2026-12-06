@@ -53,9 +53,16 @@ findings (item, rating, location, fix).
 - Microcopy follows the rules, and the error messages say what to do next.
 - Accessibility: contrast, 44 px targets, readable text.
 
+## Library patterns (apply to 04 and 06)
+- Forms follow `forms-and-questions` (P-FORM-01–09): no asterisks, ask once, pre-fill, back behavior, one question per page or a justified exception.
+- Errors follow `errors-and-validation` (P-ERR-01–09): validate on submit, keep what the user entered, error summary with focus, label-matched messages, no codes, "please" or "sorry".
+- Submit journeys have a check-answers page and a complete confirmation (P-CHK, P-CON).
+- Multi-session work uses a task list (P-TASK); server errors use one failure page that says what happened to the user's answers (P-FAIL).
+
 ## 07 Usability test
 - Participants are real users of the named types.
-- Tasks are phrased without UI hints, and each has a pass threshold.
+- Tasks are phrased without UI hints. Each has a start state, an observable success criterion, a time limit and a definition of "assisted".
+- A moderator script and an ease score (1–7) per task; results are reported as counts ("3 of 5"), not percentages.
 - Results are logged, and each issue has a severity and a fix.
 - High-fidelity design started only after the wireframe test passed.
 

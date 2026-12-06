@@ -38,6 +38,12 @@ Interview guide (ask about what happened, not opinions):
 | User | Pain point | Evidence (quote, observation, data) | How often | Severity (1–5) |
 |------|------------|-------------------------------------|-----------|----------------|
 
+## Assumptions tested
+| Assumption (from 01) | Evidence for | Evidence against | Verdict (held / changed / disproved) |
+|----------------------|--------------|------------------|---------------------------------------|
+
+Report disproved assumptions first; they are the most valuable result.
+
 ## Assumptions
 - [ASSUMED] <...>
 

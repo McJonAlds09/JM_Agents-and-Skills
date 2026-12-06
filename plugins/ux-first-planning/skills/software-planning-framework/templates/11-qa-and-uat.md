@@ -26,6 +26,11 @@
 |----|---------|--------|------|-------|
 
 ## User acceptance testing (UAT)
+**Session status:** testing / partial / complete / diagnosed (so a session can resume)
+
+| # | Test | Expected (what the user should see) | Result (pass / issue) | User's words, verbatim (for issues) |
+|---|------|--------------------------------------|------------------------|--------------------------------------|
+
 - Participants: <real users, by role>
 - Scenarios: <journeys J1..Jn in their own environment>
 - Sign-off by: <name / role>

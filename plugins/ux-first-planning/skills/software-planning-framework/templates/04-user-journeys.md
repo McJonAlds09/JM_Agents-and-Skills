@@ -7,11 +7,19 @@ wireframes and acceptance criteria.
 
 **Trigger:** <what starts it>   **End state:** <what "done" looks like>
 
+**Start state:** <where the user is, what is true> · **Goal state:** <observable result>
 **Task budget (happy path):** taps/clicks ≤ <n> · fields typed ≤ <n> · screens ≤ <n> · time ≤ <n> min
+**First-time vs returning:** <where the paths differ: onboarding, empty states, remembered choices>
+**Spans several sessions?** <No / Yes → use a task list with statuses (pattern multi-step-tasks)>
 
-| Step | User does | System does | User thinks / feels | Screen (filled in 06) |
-|------|-----------|-------------|---------------------|----------------------------|
-| J1.1 | <...> | <...> | <...> | S?? |
+| Step | User does | System does | User thinks / feels | Taps | Fields (chars) | Waits | Decisions | Screen (filled in 06) |
+|------|-----------|-------------|---------------------|------|----------------|-------|-----------|------------------------|
+| J1.1 | <...> | <...> | <...> | | | | | S?? |
+| **Total** | | | | | | | | vs budget: ✓ / ✗ |
+
+Mark the **value moment** (the step where the user gets the benefit) with ★.
+**Estimated time (Keystroke-Level Model):** keystroke 0.28 s · point 1.1 s · click 0.2 s · hand move 0.4 s · think 1.35 s · plus waits = <n> s.
+**Reductions considered:** remove · default/pre-fill · defer · merge · change the input · shorten the route · remove waits · keyboard · remove context switches → <what was applied>
 
 ### Failure paths
 Check every step against each type; record the ones that apply:

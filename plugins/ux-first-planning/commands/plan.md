@@ -17,10 +17,16 @@ Input: $ARGUMENTS
    - Give each one the plan-folder path, its template path, and the approved files it must read.
    - Run independent deliverables in parallel.
    - If a subagent returns questions, ask the user, then send the answers back to it.
-4. **Review.** When the stage is drafted, run the plan-reviewer subagent. Send anything rated broken back to its owner, and repeat until the stage is "Ready for gate".
+4. **Review.** When the stage is drafted, run these reviewers in parallel:
+   - **plan-reviewer:** always;
+   - **benchmark-reviewer:** at G1, G2 and G3;
+   - **ux-reviewer:** at G2;
+   - **security-privacy:** in review mode at G1 and G3.
+
+   Send anything rated broken, and any UX severity 3–4, back to its owner. Repeat until the stage is "Ready for gate".
 5. **Gate.** Show the user:
    - a summary of 5 lines or fewer;
-   - the review verdict;
+   - the review verdict, the benchmark score and the biggest lesson;
    - the open questions;
    - the assumptions;
    - the decisions to lock.
@@ -30,6 +36,7 @@ Input: $ARGUMENTS
    - mark each file `Status: Approved by <name>, <date>`;
    - update the gates table and the decision log in `00-status-and-decisions.md`;
    - write the next step;
+   - append one signal line per gate to `~/.claude/benchmarks/framework-signals.md` (send-backs, scores, reviewer misses the user pointed out);
    - offer to continue to the next stage.
 
 Rules:
