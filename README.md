@@ -1,5 +1,7 @@
 # AI Software Planning Framework (UX-First) for Claude Code
 
+**Start here: [docs/USER-GUIDE.md](docs/USER-GUIDE.md)**, the step-by-step guide.
+
 Takes an idea through product discovery, a deep UX phase, architecture, build, QA,
 launch and training, with a **review score and a human approval gate after each
 stage**. The coding agent builds only what was approved.
@@ -64,6 +66,7 @@ resumes from `00-status-and-decisions.md`.
 | `/library-add <screens\|url\|repo\|doc>` | Add great work to the benchmark library |
 | `/framework-eval` | Test the reviewers on plans with planted defects |
 | `/framework-improve` | Run the improvement cycle: signals → scorecard → proposals → tested release |
+| `/skill-improve [skill]` | Auto-improve a skill (default: web-app-dev-framework): tests, fact check, benchmark, new zip |
 | `/plan-build <slug> [M1]` | After G4: build a milestone → code + security review → QA |
 | `/plan-security [slug] [plan\|code\|all]` | Security & privacy audit: data, database, GitHub settings, API keys, public exposure |
 

@@ -1,5 +1,10 @@
 # Changelog: ux-first-planning
 
+## 1.2.0 (2026-12-06)
+- Added `/skill-improve [skill]`, which auto-improves a skill (default web-app-dev-framework) using the improvement loop: scenario evals, a check of facts and prices, benchmarking, approval, re-test, and a versioned zip for claude.ai.
+- Added `evals/skills/web-app-dev-framework.md`: 10 scenarios, including the patient-data gate (must never fail) and offline field use.
+- Added `docs/USER-GUIDE.md` (in the repo).
+
 ## 1.1.0 (2026-12-06): Benchmarking and continuous improvement
 **Added**
 - `benchmark-library` skill: graded source registry (tiers A–D, licences), 5 exemplar cards and 5 pattern cards distilled from GOV.UK Design System, spec-kit, BMAD, OpenSpec, GSD, product-engineer-skills and superpowers; a screenshot capture script; a local library for paid and private sources (`~/.claude/benchmarks/`).
