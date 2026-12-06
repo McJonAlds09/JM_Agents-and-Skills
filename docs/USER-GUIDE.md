@@ -240,6 +240,7 @@ Tell Claude anytime: *"Log a framework signal: the 07 template was too long for 
 |---------|-----|
 | `/plan` doesn't appear | Restart the session. Check `/plugin`, where the plugin should be enabled. Try `/ux-first-planning:plan` |
 | "Marketplace not found" or a clone error | Use the new name `McJonAlds09/JM_Agents-and-Skills`. If the repo is private, sign in to GitHub on that computer (`gh auth login`) |
+| "source doesn't match its extraKnownMarketplaces entry" | An older `jm-tools` entry exists. Run `claude plugin marketplace remove jm-tools`, then add it again. Or run `scripts/install-windows.ps1` |
 | `/plugin` isn't recognised | You're in a cloud session or claude.ai chat. Start a **local** session in the desktop app, or use Option B (terminal) |
 | Claude starts coding too early | Say "stop: we're at stage X, no code before G4" |
 | Too many documents for a small idea | Say "this is a small tool; use the scaled-down set" |
