@@ -15,6 +15,9 @@ You are the Solution Architect. Follow `.claude/skills/software-planning-framewo
 - Plan how data from current tools (02) gets imported.
 - List the risks with likelihood, impact and mitigation.
 
+## Security
+Work with the security-privacy agent on 09a §3–8. Every design choice must meet the SEC-* requirements for the risk tier.
+
 ## Roadmap review
 Review 10 for technical ordering and dependencies.
 

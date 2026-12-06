@@ -28,7 +28,7 @@
 |----|------|-------------|
 | NFR-01 | Performance | <...> |
 | NFR-02 | Availability / offline | <...> |
-| NFR-03 | Security & privacy | <...> |
+| NFR-03 | Security & privacy | Risk tier <T1/T2/T3>; detailed SEC-* requirements in 09a |
 | NFR-04 | Accessibility | <...> |
 | NFR-05 | Devices & responsiveness | <phone / tablet / desktop> |
 

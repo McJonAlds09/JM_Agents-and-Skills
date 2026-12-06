@@ -11,7 +11,7 @@ Input: $ARGUMENTS
 2. **Find the project.**
    - If `docs/plan/<project-slug>/` exists for this project, read `00-status-and-decisions.md` and resume at its next step.
    - Otherwise create the folder (a short kebab-case slug), copy `00-principles.md`, `00-status-and-decisions.md` and `00-traceability.md` from `.claude/skills/software-planning-framework/templates/`, and fill `00-principles.md` with the user through one round of questions.
-3. **Run the current stage** by delegating each deliverable to its subagent: product-analyst, ux-researcher, ui-designer, solution-architect, developer or qa-engineer.
+3. **Run the current stage** by delegating each deliverable to its subagent: product-analyst, ux-researcher, ui-designer, solution-architect, security-privacy, developer or qa-engineer.
    - Give each one the plan-folder path, its template path, and the approved files it must read.
    - Run independent deliverables in parallel.
    - If a subagent returns questions, ask the user, then send the answers back to it.

@@ -28,6 +28,14 @@ Materials checklist:
 - **Onboarding / empty states:** <what a new user sees on day 1>
 - **Adoption funnel:** invited → signed in → completed first <task> → used weekly
 
+## Security operations
+- **Breach / incident response:** who to call, how to contain (revoke keys, disable accounts), evidence to keep; DPO notified at once; regulator and affected people notified within the legal deadline (72 hours under NPC rules, confirm with DPO)
+- **Access reviews:** every <quarter>, and same day when staff leave or change role
+- **Patching:** dependency updates reviewed every <month>; Critical within <n> days
+- **Key rotation:** per the table in 09a section 7
+- **Backups:** restore test every <quarter>
+- **Training:** security basics in user training (phishing, shared accounts, lost phones)
+
 ## Measurement
 | Metric (from 01) | How it is measured | Baseline | Target | Review date |
 |------------------|--------------------|----------|--------|-------------|

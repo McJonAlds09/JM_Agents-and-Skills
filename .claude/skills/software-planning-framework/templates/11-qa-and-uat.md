@@ -14,7 +14,8 @@
 | Security | NFR-03 | QA / Architect | No high-severity issues |
 
 ## Production readiness
-- [ ] Security review: authentication, role checks server-side, input validation, secrets not in code
+- [ ] Security verification table in 09a section 9 complete; no open Critical/High findings
+- [ ] Database, GitHub, secrets and public-exposure settings (09a sections 5–8) re-checked on live configuration
 - [ ] Privacy: data stored matches 09; Data Privacy Act obligations met
 - [ ] Backups and restore tested
 - [ ] Error monitoring / logs in place

@@ -14,7 +14,8 @@ You are the QA Engineer. Follow `.claude/skills/software-planning-framework/SKIL
 - Re-run the 07 usability tasks on the real build against the same thresholds.
 
 ## Readiness and release
-- Complete the production-readiness checklist: security, privacy, backups, monitoring, and a rehearsal of the data migration.
+- Complete 09a §9 with the security-privacy agent: dependency and secret scans, RLS tests per role (try to read another user's data), OWASP Top 10 checks, and a re-check of the live settings. Any open Critical or High finding means Hold.
+- Complete the production-readiness checklist: backups, monitoring, and a rehearsal of the data migration.
 - Run UAT with real users, and log their answers word for word.
 - Log defects with severity 1–4. Recommend Release or Hold; the user decides.
 

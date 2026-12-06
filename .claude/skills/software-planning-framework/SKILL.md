@@ -33,11 +33,11 @@ Copy a template the first time it is needed:
 | Stage | Owner agent | Deliverables | Gate (user approves) |
 |-------|-------------|--------------|----------------------|
 | Setup | orchestrator (`/plan`) | 00 principles · 00 status & decisions · 00 traceability | (with G1) |
-| A · Discovery & requirements | product-analyst | 01 product brief · 02 users, jobs & research · 03 requirements (PRD) | **G1**: right problem, right users, right scope |
+| A · Discovery & requirements | product-analyst, security-privacy | 01 product brief · 02 users, jobs & research · 03 requirements (PRD) · 09a §1–2 data & privacy | **G1**: right problem, right users, right scope |
 | B · UX research & design | ux-researcher, ui-designer | 04 journeys · 05 IA & navigation · 06 wireframes, prototype, microcopy & design system · 07 usability test + results | **G2**: users complete key tasks unaided and within budget |
-| C · Acceptance & architecture | product-analyst, solution-architect | 08 acceptance criteria & v1 scope · 09 system design | **G3**: testable v1 scope; design serves the journeys |
+| C · Acceptance & architecture | product-analyst, solution-architect, security-privacy | 08 acceptance criteria & v1 scope · 09 system design · 09a §3–8 threat model, security requirements, database / GitHub / secrets / public settings | **G3**: testable v1 scope; design serves the journeys; security signed off |
 | D · Implementation planning | orchestrator (`/plan`) + solution-architect | 10 roadmap & handoff · complete traceability matrix | **G4**: builder can start without asking anything |
-| E · Build & verify | developer → code review → qa-engineer | code · 11 QA, readiness & UAT | **G5**: release decision |
+| E · Build & verify | developer → code + security review → qa-engineer | code · 11 QA, readiness & UAT · 09a §9 verification | **G5**: release decision; no open Critical/High security findings |
 | F · Launch & learn | product-analyst (+ user as trainer) | 12 launch, training, adoption, review, retrospective | **G6**: keep, improve or retire |
 
 **Before every gate** the `plan-reviewer` agent scores the stage's deliverables
@@ -56,7 +56,8 @@ each deliverable to a specialist subagent and stops at every gate.
 | `/plan-status [slug]` | Show stage, gates, open questions, next step |
 | `/plan-review <slug> [deliverable]` | Run the plan-reviewer |
 | `/plan-change <slug> <change>` | Create and process a change proposal |
-| `/plan-build <slug> [milestone]` | After G4: developer → code review → QA |
+| `/plan-build <slug> [milestone]` | After G4: developer → code + security review → QA |
+| `/plan-security [slug] [plan\|code\|all]` | Security & privacy audit of the plan and/or the live repo and settings |
 
 ## How to Run Any Step
 
@@ -99,6 +100,22 @@ A good-looking screen is not evidence of usability; only the results in 07 are.
 server error, an interruption, a session that expires mid-task, a double submit,
 refresh/back/deep link mid-task, permission denied, empty data, and a conflicting edit.
 A dead end blocks G2.
+
+## Security & Privacy Through Every Stage
+
+Security is planned like UX: written down early and checked at every gate, not bolted on at the end.
+
+| Stage | Security work (09a) |
+|-------|---------------------|
+| A | Data inventory and classification → **risk tier** (T1 no personal data · T2 personal · T3 sensitive/health); data minimization; Data Privacy Act checklist with the DPO |
+| B | Security UX: sign-in, role-based visibility, session timeout that keeps input, privacy notices, safe error messages |
+| C | Threat model per data flow; SEC-* requirements (OWASP ASVS L1 for T2, L2 for T3); **database** (RLS, keys, private buckets, backups), **GitHub** (private, 2FA, secret scanning, Dependabot, branch protection), **secrets & API keys** (where stored, scope, rotation, never in the browser), **public exposure** (preview protection, CORS, headers, sharing links) |
+| D | Every SEC-* requirement has a task and a test |
+| E | Each milestone: `/security-review` on the changes, dependency and secret scans. Before release: the verification table in 09a §9. A Critical or High finding blocks G5 |
+| F | Breach response (DPO; regulator notification deadline), access reviews, patching, key rotation, restore tests |
+
+T1 projects complete only the checklists in 09a §5–8 and the release check in §9.
+Run `/plan-security` any time to audit the plan, the code and the live settings.
 
 ## Changing an Approved Plan
 
@@ -148,3 +165,5 @@ instruments across partner hospitals."
 | An approved document edited directly | Write a change proposal first. |
 | Gate assumed to be passed | A gate passes only after the review score and an explicit yes. |
 | Release treated as the finish line | Stage F: training, adoption, measurement, review. |
+| Security left to the end | Classify data in A, threat-model in C, scan every milestone in E. |
+| API key pasted in code or chat "just to test" | Use environment variables from day one; treat a leaked key as compromised and rotate it. |

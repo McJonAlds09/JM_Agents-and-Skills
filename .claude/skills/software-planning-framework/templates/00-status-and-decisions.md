@@ -14,7 +14,7 @@ resume in a new session.
 |------|--------------|--------------|--------|--------------------|
 | G1 | 00, 01, 02, 03 | | Not started | |
 | G2 | 04, 05, 06, 07 | | Not started | |
-| G3 | 08, 09 | | Not started | |
+| G3 | 08, 09, 09a (security sign-off) | | Not started | |
 | G4 | 10 | | Not started | |
 | G5 | code, 11 | | Not started | |
 | G6 | 12 (launch, adoption, review) | | Not started | |

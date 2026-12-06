@@ -71,10 +71,21 @@ findings (item, rating, location, fix).
 - Options were compared, and the risks have mitigations.
 - No approved journey was changed without a change proposal.
 
+## 09a Security & privacy
+- Every data item is classified, and the risk tier follows from the highest class.
+- Personal and Sensitive data is minimized, and each item has a legal basis; the DPO was consulted for T2/T3.
+- Every data flow in 09 has a threat-model row and mitigations.
+- The SEC-* requirements match the ASVS level for the tier and each has a test.
+- **Database:** RLS on every non-public table, the admin key only on the server, private storage buckets, a restore tested, no real data in test environments.
+- **GitHub:** private repo, 2FA, secret scanning with push protection, Dependabot, branch protection, `.gitignore` covers secrets.
+- **Secrets & API keys:** every secret is listed with where it is stored, its scope and its rotation; none reaches the browser unless designed to be public.
+- **Public exposure:** previews protected, CORS restricted, admin routes protected, no "anyone with link" sharing of real data.
+- **Before release:** the verification table is complete, with no open Critical or High findings.
+
 ## 10 Roadmap
 - The first milestone is a thin end-to-end slice of the top journey.
 - Each task names its files and its test.
-- The traceability matrix is complete with no empty cells.
+- The traceability matrix is complete with no empty cells, including the SEC-* rows.
 
 ## 11 QA & UAT
 - Every AC has a test result.

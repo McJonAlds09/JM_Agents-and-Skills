@@ -13,6 +13,9 @@ Change it only with the user's approval; record the change in 00-status-and-deci
 - <e.g. Mobile first; works offline at hospitals with weak signal>
 
 ## Data and privacy
+- Risk tier: <T1 / T2 / T3> (from 09a)
+- Collect the least data needed; no real patient data in test environments
+- Secrets never in code, docs or chat; repository private; previews protected
 - <e.g. Comply with the Data Privacy Act of 2012 (RA 10173); store no patient identifiers unless 03 requires them>
 
 ## UX rules

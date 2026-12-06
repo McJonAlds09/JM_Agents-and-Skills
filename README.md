@@ -50,7 +50,8 @@ resumes from `00-status-and-decisions.md`.
 | `/plan-status [slug]` | See the stage, gates, open questions and next step |
 | `/plan-review <slug> [04]` | Get an independent score of the plan or one deliverable |
 | `/plan-change <slug> <change>` | Change something already approved, or add a v2 feature |
-| `/plan-build <slug> [M1]` | After G4: build a milestone → code review → QA |
+| `/plan-build <slug> [M1]` | After G4: build a milestone → code + security review → QA |
+| `/plan-security [slug] [plan\|code\|all]` | Security & privacy audit: data, database, GitHub settings, API keys, public exposure |
 
 You can also talk to an agent directly, for example:
 *"Use the ux-researcher agent to draft journeys for docs/plan/pm-tracker."*
@@ -62,7 +63,7 @@ You can also talk to an agent directly, for example:
 | Setup | 00 principles, status & decisions, traceability | with G1 |
 | A Discovery | 01 product brief · 02 users, jobs & research · 03 requirements | G1 |
 | B UX (deep dive) | 04 journeys + failure paths + task budgets · 05 navigation · 06 wireframes, microcopy, prototype, design system · 07 usability tests | G2 |
-| C Acceptance & architecture | 08 acceptance criteria & v1 scope · 09 system design | G3 |
+| C Acceptance & architecture | 08 acceptance criteria & v1 scope · 09 system design · 09a security & privacy | G3 (security sign-off) |
 | D Implementation plan | 10 roadmap & handoff · full traceability | G4 |
 | E Build & verify | code · 11 QA, readiness & UAT | G5 |
 | F Launch & learn | 12 rollout, data migration, training, adoption, review, retrospective | G6 |
@@ -79,6 +80,7 @@ Smaller jobs run fewer stages. The "Scaling" table in the skill lists which.
 | ui-designer | 06 |
 | solution-architect | 09, and reviews 10 |
 | developer | Builds one approved milestone at a time, test-first |
+| security-privacy | 09a: data classification, Data Privacy Act, threat model, database / GitHub / API key / public-settings security, incident response |
 | qa-engineer | 11, including tests that fail if a task takes more taps or fields than its budget |
 | plan-reviewer | Scores every gate against `checklists.md` and finds gaps across documents |
 

@@ -18,6 +18,7 @@ Read `00-principles.md` and `00-status-and-decisions.md` first.
 - Synthesize notes, transcripts and current tools (spreadsheets, forms, logbooks) the user shares into evidence-backed pain points. Quote the evidence.
 - If no research is possible, say so plainly and mark every user insight `[ASSUMED]`.
 - Capture what each user type wants, fears and what triggers the task.
+- List every data item you plan to collect. The security-privacy agent classifies it in 09a, so collect only what a requirement needs.
 - Each goal in 01 has a metric, a baseline, a target and a date.
 
 ## Requirements and acceptance (03, 08)

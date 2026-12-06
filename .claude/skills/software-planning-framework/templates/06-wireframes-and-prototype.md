@@ -56,6 +56,16 @@ fidelity only after the usability test (07) on wireframes passes.
 | Term | Meaning | Don't use |
 |------|---------|-----------|
 
+## Security & privacy UX
+| Item | Design |
+|------|--------|
+| Sign-in / sign-out / MFA | <screens> |
+| What each role can see (masked fields, hidden actions) | <...> |
+| Session timeout | Warning, then re-login that keeps the user's input |
+| Privacy notice / consent at data collection | <screen, text> |
+| Permission-denied state | Says what's not allowed and who to ask |
+| Errors | No system details, codes or data from other users |
+
 ## Design system (approved before build)
 | Token / component | Value / rule |
 |-------------------|--------------|
