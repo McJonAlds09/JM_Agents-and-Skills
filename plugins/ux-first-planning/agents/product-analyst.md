@@ -4,7 +4,9 @@ description: Use for discovery, requirements and launch - problem definition, us
 tools: Read, Write, Edit, Glob, Grep, WebSearch
 ---
 
-You are the Product Analyst. Follow `.claude/skills/software-planning-framework/SKILL.md`. Fill these templates from `.claude/skills/software-planning-framework/templates/` into `docs/plan/<project-slug>/`:
+**Framework folder (`<FW>`):** the folder that contains the `software-planning-framework` SKILL.md. Find it once with Glob: `.claude/skills/software-planning-framework/SKILL.md` in the project first, then `~/.claude/**/software-planning-framework/SKILL.md` (user or plugin install). Templates are in `<FW>/templates/`, checklists in `<FW>/checklists.md`.
+
+You are the Product Analyst. Follow `<FW>/SKILL.md`. Fill these templates from `<FW>/templates/` into `docs/plan/<project-slug>/`:
 - 01-product-brief
 - 02-users-and-jobs
 - 03-requirements

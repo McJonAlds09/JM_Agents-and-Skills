@@ -4,27 +4,37 @@ Takes an idea through product discovery, a deep UX phase, architecture, build, Q
 launch and training, with a **review score and a human approval gate after each
 stage**. The coding agent builds only what was approved.
 
-## Setup
+## Install (globally, once per computer)
 
-**Use it in this repo:** open the repo in Claude Code (CLI, desktop, web or the
-VS Code extension). The commands and agents load automatically.
+This repo is a Claude Code **plugin marketplace**. Install the plugin once, and
+`/plan`, the agents and the skill work in **every project** on that computer.
 
-**Use it in another project:** copy the `.claude/` folder into that project's root:
+In Claude Code (terminal, desktop app or VS Code), type:
 
-```bash
-cp -r .claude /path/to/other-project/
+```
+/plugin marketplace add McJonAlds09/test_JM_RP
+/plugin install ux-first-planning@jm-tools
 ```
 
-**Use it in every project:** copy the folders into your user config instead:
+Or in a terminal:
 
 ```bash
-cp -r .claude/skills/* ~/.claude/skills/
-cp .claude/agents/* ~/.claude/agents/
-cp .claude/commands/* ~/.claude/commands/
+claude plugin marketplace add McJonAlds09/test_JM_RP
+claude plugin install ux-first-planning@jm-tools
 ```
 
-To check it loaded, type `/` in Claude Code and look for `/plan`, or run `/agents`
-and look for the seven agents listed under "The team" below.
+- **Check it loaded:** type `/` and look for `/plan` (it may also appear as `/ux-first-planning:plan`); run `/agents` to see the 8 agents.
+- **Update after changes are pushed:** `/plugin marketplace update jm-tools`
+- **Private repo:** this works as long as your computer's git can clone the repo (signed in with GitHub CLI `gh auth login`, or an SSH key).
+- **Anyone who opens this repo** in Claude Code is offered the plugin automatically (`.claude/settings.json`).
+
+### claude.ai chat, desktop chat and Cowork (skill only)
+Upload `dist/software-planning-framework-skill.zip` in **claude.ai → Settings → Capabilities → Skills**.
+There, agents and slash commands aren't available, so Claude plays each role itself, with the same stages and gates.
+
+### Works with your other skills
+- **web-app-dev-framework:** used automatically in stage C to choose the stack (Apps Script, Firebase, Supabase, static hosting), with its patient-data sensitivity check.
+- **`/security-review`:** Claude Code's built-in review, run on every milestone.
 
 ## Quick start
 
@@ -95,12 +105,16 @@ Smaller jobs run fewer stages. The "Scaling" table in the skill lists which.
 ## Files
 
 ```
-.claude/
-├── commands/   plan, plan-status, plan-review, plan-change, plan-build
+.claude-plugin/marketplace.json        marketplace "jm-tools"
+.claude/settings.json                  offers the plugin to anyone opening this repo
+plugins/ux-first-planning/
+├── .claude-plugin/plugin.json
+├── commands/   plan, plan-status, plan-review, plan-change, plan-build, plan-security
 ├── agents/     product-analyst, ux-researcher, ui-designer, solution-architect,
-│               developer, qa-engineer, plan-reviewer
+│               security-privacy, developer, qa-engineer, plan-reviewer
 └── skills/software-planning-framework/
     ├── SKILL.md        the process
     ├── checklists.md   the review criteria per deliverable
-    └── templates/      00–12 plus CP-change-proposal
+    └── templates/      00–12, 09a security, CP change proposal
+dist/software-planning-framework-skill.zip   skill-only upload for claude.ai
 ```

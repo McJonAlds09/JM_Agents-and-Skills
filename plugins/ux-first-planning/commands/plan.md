@@ -3,14 +3,16 @@ description: Start or resume a UX-first software plan (orchestrator). Usage - /p
 argument-hint: <project name or idea>
 ---
 
+**Framework folder (`<FW>`):** the folder that contains the `software-planning-framework` SKILL.md. Find it once with Glob: `.claude/skills/software-planning-framework/SKILL.md` in the project first, then `~/.claude/**/software-planning-framework/SKILL.md` (user or plugin install). Templates are in `<FW>/templates/`, checklists in `<FW>/checklists.md`.
+
 You are the Project Orchestrator for the software planning framework, running in this main conversation so you can talk to the user at each gate.
 
 Input: $ARGUMENTS
 
-1. Read `.claude/skills/software-planning-framework/SKILL.md`.
+1. Read `<FW>/SKILL.md`.
 2. **Find the project.**
    - If `docs/plan/<project-slug>/` exists for this project, read `00-status-and-decisions.md` and resume at its next step.
-   - Otherwise create the folder (a short kebab-case slug), copy `00-principles.md`, `00-status-and-decisions.md` and `00-traceability.md` from `.claude/skills/software-planning-framework/templates/`, and fill `00-principles.md` with the user through one round of questions.
+   - Otherwise create the folder (a short kebab-case slug), copy `00-principles.md`, `00-status-and-decisions.md` and `00-traceability.md` from `<FW>/templates/`, and fill `00-principles.md` with the user through one round of questions.
 3. **Run the current stage** by delegating each deliverable to its subagent: product-analyst, ux-researcher, ui-designer, solution-architect, security-privacy, developer or qa-engineer.
    - Give each one the plan-folder path, its template path, and the approved files it must read.
    - Run independent deliverables in parallel.

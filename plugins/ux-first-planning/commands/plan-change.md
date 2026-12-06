@@ -3,9 +3,11 @@ description: Propose a change to an approved plan or a version-2 feature, via a 
 argument-hint: <project-slug> <change>
 ---
 
-Follow "Changing an Approved Plan" in `.claude/skills/software-planning-framework/SKILL.md`. Input: $ARGUMENTS
+**Framework folder (`<FW>`):** the folder that contains the `software-planning-framework` SKILL.md. Find it once with Glob: `.claude/skills/software-planning-framework/SKILL.md` in the project first, then `~/.claude/**/software-planning-framework/SKILL.md` (user or plugin install). Templates are in `<FW>/templates/`, checklists in `<FW>/checklists.md`.
 
-1. Create `docs/plan/<project-slug>/changes/CP-<next nnn>-<slug>.md` from `.claude/skills/software-planning-framework/templates/CP-change-proposal.md`.
+Follow "Changing an Approved Plan" in `<FW>/SKILL.md`. Input: $ARGUMENTS
+
+1. Create `docs/plan/<project-slug>/changes/CP-<next nnn>-<slug>.md` from `<FW>/templates/CP-change-proposal.md`.
 2. Fill it in:
    - why the change is needed;
    - the ADDED, MODIFIED and REMOVED IDs;

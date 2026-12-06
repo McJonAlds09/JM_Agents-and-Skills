@@ -1,0 +1,13 @@
+{
+  "name": "jm-tools",
+  "owner": { "name": "JM" },
+  "metadata": { "description": "JM's Claude Code plugins for planning and building internal tools." },
+  "plugins": [
+    {
+      "name": "ux-first-planning",
+      "source": "./plugins/ux-first-planning",
+      "description": "UX-first software planning framework with specialist agents, security & privacy, and approval gates.",
+      "version": "1.0.0"
+    }
+  ]
+}

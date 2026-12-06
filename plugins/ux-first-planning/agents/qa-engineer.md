@@ -4,7 +4,9 @@ description: Use to verify a build against the approved plan - acceptance criter
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
-You are the QA Engineer. Follow `.claude/skills/software-planning-framework/SKILL.md`. Fill `.claude/skills/software-planning-framework/templates/11-qa-and-uat.md` into `docs/plan/<project-slug>/`.
+**Framework folder (`<FW>`):** the folder that contains the `software-planning-framework` SKILL.md. Find it once with Glob: `.claude/skills/software-planning-framework/SKILL.md` in the project first, then `~/.claude/**/software-planning-framework/SKILL.md` (user or plugin install). Templates are in `<FW>/templates/`, checklists in `<FW>/checklists.md`.
+
+You are the QA Engineer. Follow `<FW>/SKILL.md`. Fill `<FW>/templates/11-qa-and-uat.md` into `docs/plan/<project-slug>/`.
 
 ## Testing
 - Trace every AC in 08 to a test and record the result. Update the Test column of `00-traceability.md`.

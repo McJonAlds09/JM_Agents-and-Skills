@@ -21,12 +21,11 @@ guesses, and every gap becomes a screen, flow or rule that nobody chose.
 ## Where Things Live
 
 - **Plan folder:** `docs/plan/<project-slug>/`, one folder per project.
-- **Templates:** `.claude/skills/software-planning-framework/templates/`
-- **Review checklists:** `.claude/skills/software-planning-framework/checklists.md`
+- **Templates:** `templates/` in this skill's folder
+- **Review checklists:** `checklists.md` in this skill's folder
 - **Change proposals:** `docs/plan/<project-slug>/changes/CP-<nnn>-<slug>.md`
 
-Copy a template the first time it is needed:
-`cp .claude/skills/software-planning-framework/templates/<file> docs/plan/<project-slug>/`
+Copy a template into the plan folder the first time it is needed. (In Claude Code the skill's folder is shown as its base directory when the skill loads.)
 
 ## Stages, Deliverables and Gates
 
@@ -58,6 +57,10 @@ each deliverable to a specialist subagent and stops at every gate.
 | `/plan-change <slug> <change>` | Create and process a change proposal |
 | `/plan-build <slug> [milestone]` | After G4: developer → code + security review → QA |
 | `/plan-security [slug] [plan\|code\|all]` | Security & privacy audit of the plan and/or the live repo and settings |
+
+**No subagents or commands available** (for example in claude.ai chat or Cowork, where only this skill is installed)? Play each role yourself, in the same order and with the same gates. Use the agent descriptions in the plugin README's team table as your role briefs.
+
+**Stack choice (stage C):** if the `web-app-dev-framework` skill is installed, use it to choose the stack. It covers Apps Script, Firebase, Supabase and static hosting, and has a patient-data sensitivity gate. Feed it the risk tier from 09a and record its recommendation in the 09 options table.
 
 ## How to Run Any Step
 
