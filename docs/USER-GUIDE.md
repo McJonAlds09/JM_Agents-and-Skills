@@ -49,17 +49,25 @@ The coding agent only builds what you approved. It never decides layouts, flows 
 
 ## 3. Install it once on your computer
 
-**Before the first install:** the plugin must be on the repo's `main` branch, and your computer
-must be signed in to GitHub, because the repo is private. Sign in with `gh auth login` in a terminal,
-or by signing in to GitHub Desktop.
+The plugin lives on the `main` branch of `McJonAlds09/JM_Agents-and-Skills`.
+If you make that repo private, sign in to GitHub on your computer first (`gh auth login` in a terminal).
 
-1. Open the **Claude Code desktop app**, then the **Code** tab, and open any folder.
-2. Type these two commands, one at a time:
+**Option A: inside the Claude Code desktop app** (Code tab, any folder, on your **local** computer, not a cloud session):
+1. Type these two commands, one at a time:
    ```
-   /plugin marketplace add McJonAlds09/test_JM_RP
+   /plugin marketplace add McJonAlds09/JM_Agents-and-Skills
    /plugin install ux-first-planning@jm-tools
    ```
-3. Restart the session. Type `/` and you should see `/plan`. Type `/agents` and you should see the planning agents.
+2. If asked for a scope, choose **User**. That's the global option.
+3. Restart the session. Type `/` and you should see `/plan`.
+
+**Option B: from a terminal** (PowerShell on Windows), if the `/plugin` command isn't offered in the app:
+```
+claude plugin marketplace add McJonAlds09/JM_Agents-and-Skills
+claude plugin install ux-first-planning@jm-tools --scope user
+claude plugin list
+```
+This needs the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`, or the installer from the Claude Code docs).
 
 The plugin now works in **every folder** on that computer.
 
@@ -67,14 +75,6 @@ The plugin now works in **every folder** on that computer.
 ```
 /plugin marketplace update jm-tools
 ```
-
-**Installing before it's merged to `main`** (testing only). Clone the repo, switch to the work
-branch, and add it from the folder:
-```
-git clone https://github.com/McJonAlds09/test_JM_RP.git
-cd test_JM_RP && git checkout ccr-f8f24a8d-6ejf1e
-```
-Then, in Claude Code: `/plugin marketplace add /full/path/to/test_JM_RP` and `/plugin install ux-first-planning@jm-tools`.
 
 **For claude.ai chat or Cowork:** upload the three zips in `dist/` in
 **claude.ai → Settings → Capabilities → Skills**.
@@ -86,7 +86,7 @@ Then, in Claude Code: `/plugin marketplace add /full/path/to/test_JM_RP` and `/p
 1. **Make a new, empty folder for the tool**, for example `Documents/Claude-Projects/parts-request-tool`.
    Your `new-project-scaffold` skill can create it in your standard structure. Say "scaffold a new project called …".
    - Use one folder per tool.
-   - **Don't** plan inside the plugin's repo (`test_JM_RP`); that's the framework's own source.
+   - **Don't** plan inside the plugin's repo (`JM_Agents-and-Skills`); that's the framework's own source.
 2. Open that folder in the Claude Code desktop app.
 3. Type:
    ```
@@ -226,7 +226,7 @@ Add a focus if you like: `/skill-improve web-app-dev-framework offline field use
 ## 10. Keeping the whole framework improving
 
 - **Automatic:** every gate logs a "signal" to `~/.claude/benchmarks/framework-signals.md`: send-backs, problems the reviewers missed, sections that felt heavy.
-- **After each project:** open the framework repo (`test_JM_RP`) and run `/framework-improve`. It proposes tested, versioned changes.
+- **After each project:** open the framework repo (`JM_Agents-and-Skills`) and run `/framework-improve`. It proposes tested, versioned changes.
 - **Monthly:** `/library-add` a few new high-quality sources.
 - **Quarterly:** `/framework-eval`, then prune sections you always mark "N/A".
 
@@ -239,7 +239,9 @@ Tell Claude anytime: *"Log a framework signal: the 07 template was too long for 
 | Problem | Fix |
 |---------|-----|
 | `/plan` doesn't appear | Restart the session. Check `/plugin`, where the plugin should be enabled. Try `/ux-first-planning:plan` |
-| "Marketplace not found" or a clone error | The repo is private: sign in to GitHub on that computer (`gh auth login`). Make sure the plugin is on `main` |
+| "Marketplace not found" or a clone error | Use the new name `McJonAlds09/JM_Agents-and-Skills`. If the repo is private, sign in to GitHub on that computer (`gh auth login`) |
+| "source doesn't match its extraKnownMarketplaces entry" | An older `jm-tools` entry exists. Run `claude plugin marketplace remove jm-tools`, then add it again. Or run `scripts/install-windows.ps1` |
+| `/plugin` isn't recognised | You're in a cloud session or claude.ai chat. Start a **local** session in the desktop app, or use Option B (terminal) |
 | Claude starts coding too early | Say "stop: we're at stage X, no code before G4" |
 | Too many documents for a small idea | Say "this is a small tool; use the scaled-down set" |
 | Wrong agent name error | Plugin agents may carry a prefix, e.g. `ux-first-planning:ux-researcher` |

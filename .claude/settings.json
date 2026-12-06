@@ -1,7 +1,7 @@
 {
   "extraKnownMarketplaces": {
     "jm-tools": {
-      "source": { "source": "github", "repo": "McJonAlds09/test_JM_RP" }
+      "source": { "source": "github", "repo": "McJonAlds09/JM_Agents-and-Skills" }
     }
   },
   "enabledPlugins": {
